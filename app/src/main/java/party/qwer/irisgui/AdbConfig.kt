@@ -102,13 +102,13 @@ object AdbConfig {
                 System.err.println("AdbConfig: KakaoTalk 미설치 — botId=${config.botId} 유지 (unresolved)")
                 return
             }
-            val dbPath = "${appPath}databases/KakaoTalk.db"
-            if (!File(dbPath).exists()) {
+            val dbFile = PathUtils.getDbFile("KakaoTalk.db", appPath)
+            if (!dbFile.exists()) {
                 botIdResolved = false
-                System.err.println("AdbConfig: KakaoTalk 은 설치됐지만 DB 파일이 없음 path=$dbPath — botId=${config.botId} 유지")
+                System.err.println("AdbConfig: KakaoTalk 은 설치됐지만 DB 파일이 없음 path=${dbFile.path} — botId=${config.botId} 유지")
                 return
             }
-            val detected = SQLiteDatabase.openDatabase(dbPath, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+            val detected = SQLiteDatabase.openDatabase(dbFile.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
                 KakaoDB.resolveBotUserId { sql -> db.rawQuery(sql, null) }
             }
             if (detected == null) {

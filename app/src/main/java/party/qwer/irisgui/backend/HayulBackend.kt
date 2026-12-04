@@ -2,7 +2,6 @@ package party.qwer.irisgui.backend
 
 import android.database.sqlite.SQLiteDatabase
 import party.qwer.irisgui.AdbConfig
-import java.io.File
 import java.util.concurrent.TimeUnit
 import android.content.Context
 
@@ -40,7 +39,7 @@ object HayulBackend {
      */
     fun readabilityCheck(): String? {
         val appPath = PathUtils.precompute() ?: return PathUtils.describeMissing()
-        val db = File(appPath, "databases/KakaoTalk.db")
+        val db = PathUtils.getDbFile("KakaoTalk.db", appPath)
         if (!db.isFile) return "KakaoTalk.db 가 없습니다 ($db) — 카카오톡 설치/패치 상태를 확인하세요"
         if (!db.canRead()) return "KakaoTalk.db 를 읽을 수 없습니다 ($db) — shared uid 미형성 (HayulGUI 로 카톡+IrisGUI 를 같은 키로 패치해 주세요)"
         return runCatching {
